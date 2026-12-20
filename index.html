@@ -312,7 +312,7 @@ a{color:var(--accent)}
     if (!rows.length) $('#tbody').append(el('tr', {}, el('td', {class: 't', colspan: 9}, 'No reference matches these filters.')));
   }
 
-  fetch('data.json').then(r => r.json()).then(d => {
+  fetch('data.json?v=20261220b', {cache: 'no-cache'}).then(r => r.json()).then(d => {
     D = d; REFS = d.refs;
     $('#nrefs').textContent = d.meta.n;
     const opts = (id, vals, lab) => { const s = $(id); [...new Set(vals)].sort().forEach(v => s.append(new Option(lab ? lab(v) : v, v))); };
