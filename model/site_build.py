@@ -29,6 +29,7 @@ NICK = {'126610LN': 'Submariner Date (black)', '126610LV': 'Starbucks', '116610L
         '126711CHNR': 'Root Beer', '116500LN': 'Daytona (ceramic)', '126500LN': 'Daytona', '216570': 'Explorer II',
         '226570': 'Explorer II', '16570': 'Explorer II', '224270': 'Explorer 40', '124270': 'Explorer 36',
         '214270': 'Explorer 39', '116660': 'Deepsea', '126660': 'Deepsea', '136660': 'Deepsea'}
+SIZE = {'52508': 39, '126713GRNR': 40, '126509': 40, '126503': 40, '126515LN': 40, '127334': 40, '126519LN': 40, '126518LN': 40, '126508': 40, '336933': 42, '224270': 40, '134300': 41, '126710GRNR': 40, '126500LN': 40, '336238': 42, '336934': 42}
 FAMLABEL = {'Datejust': 'Datejust / Lady-Datejust'}
 rows = []
 for ref, r in cur.iterrows():
@@ -44,7 +45,7 @@ for ref, r in cur.iterrows():
     if metal == 'steel' and len(num) >= 5 and num[-1] == '4': metal = 'steel-wg'
     if metal == 'steel' and len(num) >= 5 and num[-1] == '2': metal = 'steel-pt'
     rows.append(dict(ref=ref, nick=NICK.get(ref, ''), family=fam, metal=metal, gen=r.gen,
-                     size=f(r.diam, 0), rank=int(r['rank']), score=round(float(r.score)*100, 1),
+                     size=SIZE.get(ref, f(r.diam, 0)), rank=int(r['rank']), score=round(float(r.score)*100, 1),
                      preserve=round((1-float(r.p_bottom))*100), appreciate=round(float(r.p_top)*100),
                      p22=p(s22), p25=p(s25), p26=p(s26),
                      r1=f(P1.ret.get(ref)), r2=f(P2.ret.get(ref)), listings=int(r.n)))
